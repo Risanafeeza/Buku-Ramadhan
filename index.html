@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Ramadhan Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HALAMAN LOGIN -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="crescent-badge" aria-hidden="true">🌙</div>
+        <h1>Buku Ramadhan Digital</h1>
+        <p class="subtitle">Catatan Ibadah Harian Siswa — 1447 H</p>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="input-nama">Nama Lengkap</label>
+          <input
+            type="text"
+            id="input-nama"
+            name="nama"
+            placeholder="Contoh: Ahmad Fauzan"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="input-nisn">NISN</label>
+          <input
+            type="text"
+            id="input-nisn"
+            name="nisn"
+            inputmode="numeric"
+            placeholder="Contoh: 0081234567"
+            required
+          />
+        </div>
+
+        <p id="login-error" class="error-text" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Masuk ke Buku Ramadhan
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- HALAMAN UTAMA (DASHBOARD) -->
+  <div id="app-view" class="app-wrapper" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">🕌</span>
+          <div>
+            <h1 class="brand-title">Buku Ramadhan</h1>
+            <p id="welcome-text" class="welcome-text"></p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            class="btn btn-icon-light"
+            aria-label="Ubah mode gelap"
+            title="Mode Gelap / Terang"
+          >
+            🌙
+          </button>
+          <button id="logout-btn" type="button" class="btn btn-outline-light">
+            Logout
+          </button>
+        </div>
+      </div>
+      <div class="topbar-quote-wrap">
+        <p id="daily-quote" class="daily-quote"></p>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- NAVIGASI TAB: CATATAN HARIAN vs REKAP 30 HARI -->
+      <nav class="tab-nav" aria-label="Navigasi Utama">
+        <button type="button" class="tab-btn active" data-tab="daily-section">
+          Catatan Harian
+        </button>
+        <button type="button" class="tab-btn" data-tab="recap-section">
+          Rekap 30 Hari
+        </button>
+      </nav>
+
+      <!-- BAGIAN CATATAN HARIAN -->
+      <section id="daily-section" class="tab-panel active">
+        <!-- PILIHAN TANGGAL 1-30 RAMADHAN, STREAK & PROGRESS BAR -->
+        <div class="card day-selector-card">
+          <div class="day-header">
+            <div class="day-controls">
+              <button id="prev-day-btn" type="button" class="btn btn-icon" aria-label="Hari sebelumnya">◀</button>
+              <div class="day-select-wrap">
+                <label for="day-select" class="sr-only">Pilih Tanggal Ramadhan</label>
+                <select id="day-select" class="day-select"></select>
+              </div>
+              <button id="next-day-btn" type="button" class="btn btn-icon" aria-label="Hari berikutnya">▶</button>
+            </div>
+            <div class="streak-badge" title="Hari berturut-turut puasa penuh">
+              <span aria-hidden="true">🔥</span>
+              <span id="streak-count">0</span> Hari Puasa
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label-row">
+              <span>✨ Progress Ibadah Hari Ini</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+              <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="day-cards-container" class="day-cards-container">
+          <!-- 1. SHOLAT FARDHU -->
+          <div class="card">
+            <h2 class="card-title"><span aria-hidden="true">🕌</span> 1. Sholat Fardhu</h2>
+            <div id="fardhu-list" class="fardhu-list"></div>
+          </div>
+
+          <!-- 2. SHOLAT SUNNAH -->
+          <div class="card">
+            <h2 class="card-title"><span aria-hidden="true">🤲</span> 2. Sholat Sunnah</h2>
+            <div class="checkbox-grid" id="sunnah-list">
+              <label class="check-card">
+                <input type="checkbox" data-sunnah="dhuha" />
+                <span>☀️ Dhuha</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" data-sunnah="tahajud" />
+                <span>🌌 Tahajud</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" data-sunnah="witir" />
+                <span>🌙 Witir</span>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" data-sunnah="rawatib" />
+                <span>📿 Rawatib</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. SHOLAT TARAWIH -->
+          <div class="card">
+            <h2 class="card-title"><span aria-hidden="true">✨</span> 3. Sholat Tarawih</h2>
+            <div class="radio-row">
+              <label class="radio-pill">
+                <input type="radio" name="tarawih-status" value="ikut" />
+                <span>Ikut</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="tarawih-status" value="tidak" />
+                <span>Tidak</span>
+              </label>
+            </div>
+            <div id="tarawih-rakaat-wrap" class="conditional-field" hidden>
+              <label for="tarawih-rakaat">Jumlah Rakaat</label>
+              <input
+                type="number"
+                id="tarawih-rakaat"
+                min="2"
+                max="36"
+                placeholder="Contoh: 8 atau 20"
+              />
+            </div>
+          </div>
+
+          <!-- 4. PUASA -->
+          <div class="card">
+            <h2 class="card-title"><span aria-hidden="true">🌙</span> 4. Puasa Ramadhan</h2>
+            <div class="radio-row">
+              <label class="radio-pill">
+                <input type="radio" name="puasa-status" value="penuh" />
+                <span>Puasa Penuh</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="puasa-status" value="tidak" />
+                <span>Tidak Puasa</span>
+              </label>
+            </div>
+            <div id="puasa-alasan-wrap" class="conditional-field" hidden>
+              <label for="puasa-alasan">Alasan Tidak Puasa</label>
+              <input
+                type="text"
+                id="puasa-alasan"
+                placeholder="Contoh: Sakit / Halangan syar'i"
+              />
+            </div>
+          </div>
+
+          <!-- 5. TADARUS AL-QUR'AN -->
+          <div class="card">
+            <h2 class="card-title"><span aria-hidden="true">📖</span> 5. Tadarus Al-Qur'an</h2>
+            <label class="check-inline">
+              <input type="checkbox" id="tadarus-check" />
+              <span>Sudah Tadarus Hari Ini</span>
+            </label>
+            <div class="two-col">
+              <div class="form-group">
+                <label for="tadarus-juz">Jumlah Juz</label>
+                <input type="number" id="tadarus-juz" min="0" max="30" placeholder="0" />
+              </div>
+              <div class="form-group">
+                <label for="tadarus-halaman">Jumlah Halaman</label>
+                <input type="number" id="tadarus-halaman" min="0" max="604" placeholder="0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. CATATAN MATERI -->
+          <div class="card">
+            <h2 class="card-title"><span aria-hidden="true">📝</span> 6. Catatan Materi Kultum / Pesantren Kilat</h2>
+            <label for="catatan-materi" class="sr-only">Catatan Materi</label>
+            <textarea
+              id="catatan-materi"
+              rows="4"
+              placeholder="Tulis ringkasan materi kultum subuh atau pesantren kilat hari ini..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- TOMBOL SIMPAN -->
+        <div class="save-action-wrap">
+          <button id="save-btn" type="button" class="btn btn-primary btn-full btn-save">
+            💾 Simpan Catatan Hari Ini
+          </button>
+        </div>
+      </section>
+
+      <!-- BAGIAN REKAP 30 HARI -->
+      <section id="recap-section" class="tab-panel" hidden>
+        <div class="card">
+          <div class="recap-header">
+            <div>
+              <h2 class="card-title">Rekap Ibadah 30 Hari Ramadhan</h2>
+              <p class="subtitle-sm">Klik salah satu baris hari untuk langsung mengedit catatan hari tersebut.</p>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="recap-table">
+              <thead>
+                <tr>
+                  <th>Hari</th>
+                  <th>Fardhu (5)</th>
+                  <th>Sunnah</th>
+                  <th>Tarawih</th>
+                  <th>Puasa</th>
+                  <th>Tadarus</th>
+                  <th>Progress</th>
+                </tr>
+              </thead>
+              <tbody id="recap-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    ✅ Tersimpan!
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
